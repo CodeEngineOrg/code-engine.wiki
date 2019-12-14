@@ -47,3 +47,13 @@ If you don't specify a generator when running the CLI, then it will default to t
 
 ### Specifying a Generator
 You can specify the generator to run via the CLI. This can be an absolute or relative path, like this:
+
+```bash
+code-engine path/to/my/generator
+```
+
+Or you can specify the name of an NPM package that is installed in the current directory or globally. This is useful when sharing generators with other people via NPM, or when using someone else's generator that you installed via NPM.
+
+```bash
+code-engine my-generator
+```
