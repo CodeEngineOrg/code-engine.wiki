@@ -44,7 +44,7 @@ finally {
 
 
 ### `CodeEngine` constructor
-The constructor accepts an optional [`Config` object](src/config.ts).
+The constructor accepts an optional [`Config` object](https://github.com/CodeEngineOrg/code-engine-lib/blob/master/src/config.ts).
 
 ```javascript
 import CodeEngine from "@code-engine/lib";
@@ -71,7 +71,7 @@ Static members
 -------------------------------
 
 ### `CodeEngine.instances`
-This static class property is an array of all `CodeEngine` instances that have been created and not yet disposed.  You can call [dispose()](#codeenginedispose) on a single instance to dispose it, or [`CodeEngine.disposeAll()`](#codeenginedisposeall) to dispose all instances.
+This static class property is an array of all `CodeEngine` instances that have been created and not yet disposed.  You can call [`dispose()`](#codeenginedispose) on a single instance to dispose it, or [`CodeEngine.disposeAll()`](#codeenginedisposeall) to dispose all instances.
 
 ```javascript
 import CodeEngine from "@code-engine/lib";
