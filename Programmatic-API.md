@@ -18,7 +18,7 @@ In addition to [the CLI](https://github.com/CodeEngineOrg/code-engine/wiki/Comma
 This is the programmatic interface to CodeEngine.  Multiple CodeEngine instances can co-exist in the same process. Each instance manages its own plugins, worker threads, events builds, and watches.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 // Create a new CodeEngine instance with the default config
 let engine = new CodeEngine();
@@ -47,7 +47,7 @@ finally {
 The constructor accepts an optional [`Config` object](https://github.com/CodeEngineOrg/code-engine-lib/blob/master/src/config.ts).
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 // Create a new CodeEngine instance with a custom config
 let engine = new CodeEngine({
@@ -74,7 +74,7 @@ Static members
 This static class property is an array of all `CodeEngine` instances that have been created and not yet disposed.  You can call [`dispose()`](#codeenginedispose) on a single instance to dispose it, or [`CodeEngine.disposeAll()`](#codeenginedisposeall) to dispose all instances.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 let engine1 = new CodeEngine();
 let engine2 = new CodeEngine();
@@ -88,7 +88,7 @@ console.log(`There are ${CodeEngine.instances.length} CodeEngine instances`);
 This static class method disposes all `CodeEngine` instances (see [dispose()](#codeenginedispose)). After calling this method, the existing CodeEngine instance are no longer usable.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 let engine1 = new CodeEngine();
 let engine2 = new CodeEngine();
@@ -107,7 +107,7 @@ Properties
 Indicates whether the [`dispose()` method](#codeenginedispose) has been called. Once disposed, a `CodeEngine` instance is no longer usable.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 let engine = new CodeEngine();
 console.log(engine.isDisposed);     // false
@@ -125,7 +125,7 @@ Methods
 Adds one or more [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine-types#types).
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 // Add a single plugin
@@ -140,7 +140,7 @@ await engine.use(plugin1, plugin2, plugin3);
 Deletes any previous build output from the destination(s).
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 // Add some plugins
@@ -155,7 +155,7 @@ await engine.clean();
 Runs a full build of all source files. Returns a [`BuildSummary` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/build-summary.d.ts) with information about the build.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 // Add some plugins
@@ -173,7 +173,7 @@ console.log(`${summary.output.fileCount} files were created`);
 Watches source files for changes and runs incremental re-builds whenever changes are detected.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 // Add some plugins
@@ -199,7 +199,7 @@ engine.on("buildFinished", ({ output }}) => {
 Releases system resources that are held by a `CodeEngine` instance. Once `dispose()` is called, the CodeEngine instance is no longer usable.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 
 // Create a CodeEngine instance
 let engine = new CodeEngine();
@@ -228,7 +228,7 @@ This event is fired whenever an unhandled error occurs. If you don't handle this
 > **NOTE:** When an unhandled error occurs, the `CodeEngine` instance, or one of its plugins, or one of its worker threads may be left in an invalid or unusable state. For this reason, we recommend that you [dispose the `CodeEngine` instance](#codeenginedispose) and stop using it.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 engine.on("error", (error) => {
@@ -242,7 +242,7 @@ engine.on("error", (error) => {
 This event is fired whenever CodeEngine or a plugin calls any [`Logger` method](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/logger.d.ts). The event includes the message that was logged, the severity level, the error (if any), and any other data that was provided.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 engine.on("log", ({ level, message, error, ...data }) => {
@@ -260,7 +260,7 @@ engine.on("log", ({ level, message, error, ...data }) => {
 This event is fired whenever a build starts. It receives a [`BuildContext` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/context.d.ts), which has information about the build.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 engine.on("buildStarting", ({ fullBuild, dev, changedFiles }) => {
@@ -283,7 +283,7 @@ engine.on("buildStarting", ({ fullBuild, dev, changedFiles }) => {
 This event is fired when a build completes. It receives a [`BuildSummary` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/build-summary.d.ts) with the results of the build.
 
 ```javascript
-import CodeEngine from "@code-engine/lib";
+const { CodeEngine } = require("code-engine");
 let engine = new CodeEngine();
 
 engine.on("buildFinished", ({ input, output, time }) => {
