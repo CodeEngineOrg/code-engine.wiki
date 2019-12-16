@@ -1,3 +1,5 @@
+[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+
 Once installed, you can use the `code-engine` command to run CodeEngine. Start by running `code-engine --help` to see the CLI usage information.
 
 ```
