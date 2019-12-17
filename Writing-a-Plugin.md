@@ -15,7 +15,7 @@ Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugi
 
 Your First Plugin
 -----------------------------
-The simplest CodeEngine plugin is just a function that accepts a [`File` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/file.d.ts) object. The function can do whatever it wants to the file before returning it, such as changing its contents or metadata.
+The simplest CodeEngine plugin is just a function that accepts a [`File` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files). The function can do whatever it wants to the file before returning it, such as changing its contents or metadata.
 
 ### Step 1) Setup
 We need to create a CodeEngine [generator](https://github.com/CodeEngineOrg/code-engine/wiki/Creating-a-Generator) so we can use the plugin that we're about to create.  So start-off by creating a new folder anywhere on your computer named "my-generator". In that folder, you'll create the following file structure:
@@ -50,7 +50,7 @@ export default {
 ```
 
 **my-generator/plugins/footer.ts**<br>
-This file is your CodeEngine plugin. It exports a function that accepts a [`File` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/file.d.ts). If the file is an HTML file, then it inserts a `<footer>` tag just before the closing `</body>` tag. The footer contains a copyright notice with the current year.
+This file is your CodeEngine plugin. It exports a function that accepts a [`File` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files). If the file is an HTML file, then it inserts a `<footer>` tag just before the closing `</body>` tag. The footer contains a copyright notice with the current year.
 
 ```javascript
 const currentYear = new Date().getFullYear();
