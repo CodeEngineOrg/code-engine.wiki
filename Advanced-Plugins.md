@@ -215,7 +215,7 @@ Here's our newly-generated photo gallery page. The images are now populated auto
 
 Automatic Rebuilds
 ----------------------------------------
-In the [previous step](#accessing-all-files), you created a photo gallery plugin that populates automatically. But you still need to re-run the `code-engine` command every time you add or remove an image. Fortunately, CodeEngien has a "watch" mode that can automatically re-build whenever file changes occur, but we need to enhance our plugin to work with it.
+In the [previous step](#accessing-all-files), you created a photo gallery plugin that populates automatically. But you still need to re-run the `code-engine` command every time you add or remove an image. Fortunately, CodeEngine has a "watch" mode that can automatically re-build whenever file changes occur, but we need to enhance our plugin to work with it.
 
 TODO
 
