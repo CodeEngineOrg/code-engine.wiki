@@ -122,7 +122,7 @@ Methods
 -------------------------------
 
 ### `CodeEngine.use(...plugins)`
-Adds one or more [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine-types#types).
+Adds one or more [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin).
 
 ```javascript
 const { CodeEngine } = require("code-engine");
