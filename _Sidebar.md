@@ -1,7 +1,7 @@
-Home
-Command Line Interface
-Creating a Generator
-ECMAScript Modules
-Files
-Programmatic API
-Writing a Plugin
+- [Home](https://github.com/CodeEngineOrg/code-engine/wiki)
+- [Command Line Interface](https://github.com/CodeEngineOrg/code-engine/wiki/Command-Line-Interface)
+- [Creating a Generator](https://github.com/CodeEngineOrg/code-engine/wiki/Creating-a-Generator)
+- [Writing a Plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin)
+- [Files](https://github.com/CodeEngineOrg/code-engine/wiki/Files)
+- [Programmatic API](https://github.com/CodeEngineOrg/code-engine/wiki/Programmatic-API)
+- [ECMAScript Modules](https://github.com/CodeEngineOrg/code-engine/wiki/ECMAScript-Modules)
