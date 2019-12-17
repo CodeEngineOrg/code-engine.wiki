@@ -59,7 +59,7 @@ Most [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writ
 |`path`        |string      |The file path, relative to the destination. For example, `"index.html"` or `"img/logos/vector.svg"`.
 |`createdAt`   |Date        |The date/time that the file was originally created
 |`modifiedAt`  |Date        |The date/time that the file was last modified
-|`contents`    |string <br>or [Buffer](https://nodejs.org/api/buffer.html#buffer_buffer) <br>or [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) <br>or [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) |The raw file contents as bytes
+|`contents`    |string <br><nobr>or [Buffer](https://nodejs.org/api/buffer.html#buffer_buffer)</nobr> <br><nobr>or [Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)</nobr> <br><nobr>or [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)</nobr> |The raw file contents as bytes
 |`text`        |string      |The file contents as a UTF-8 string
 |`metadata`    |object      |Arbitrary data. All properties of this object must be [cloneable](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm).
 |`source`      |string or [URL](https://nodejs.org/api/url.html#url_class_url) |A URL that indicates the original source of this file, if applicable. This can be a `file://` URL, a web URL, or even a custom URL scheme that's specific to your plugin.
