@@ -49,7 +49,7 @@ Here are some examples of each of the path properties:
 
 `FileInfo` objects
 ---------------------------
-Most [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin) just modify the `File` object that they receive as input and return that same object as their output.  However, some plugins need to [create new files](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin#adding-and-deleting-files).  To do that, they can simply return a plain-old JavaScript object (POJO) with the following properties:
+Most [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin) just modify the `File` object that they receive as input and return that same object as their output.  However, some plugins need to [create new files](https://github.com/CodeEngineOrg/code-engine/wiki/Advanced-Plugins#adding-and-deleting-files).  To do that, they can simply return a plain-old JavaScript object (POJO) with the following properties:
 
 > **NOTE:** Only the `path` property is required. All other properties are optional.
 
