@@ -1,4 +1,4 @@
-[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+[![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 CodeEngine currently uses CommonJS modules (i.e. `require()`) rather than ECMAScript modules (i.e. `import`) because ECMAScript modules are still an [experimental feature](https://nodejs.org/api/esm.html#esm_ecmascript_modules) of Node.js and are not fully implemented or supported yet.
 
