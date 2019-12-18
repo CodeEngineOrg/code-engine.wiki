@@ -1,4 +1,4 @@
-[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+[![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) allows you to customize every part of the build process and transform files however you want.
 
