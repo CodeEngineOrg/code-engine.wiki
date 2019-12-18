@@ -191,7 +191,7 @@ export default {
 };
 ```
 
-You can also use a custom function that accepts a CodeEngine [`File` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files) and returns `true` if the plugin should apply to that file.  Here's a `filter` that only matches files that are more than 5000 bytes:
+You can also use a custom function that accepts a CodeEngine [`File` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files) and returns `true` if the plugin should apply to that file.  Here's a `filter` that only matches files that are less than 5000 bytes:
 
 ```javascript
 import somePlugin from "some-plugin";
@@ -199,7 +199,7 @@ import somePlugin from "some-plugin";
 export default {
   plugins: [
     somePlugin({
-      filter: (file) => file.size > 5000
+      filter: (file) => file.size < 5000
     }),
   ]
 };
