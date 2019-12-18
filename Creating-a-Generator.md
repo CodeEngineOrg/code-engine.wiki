@@ -1,4 +1,4 @@
-[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+[![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 The [CodeEngine CLI](https://github.com/CodeEngineOrg/code-engine/wiki/Command-Line-Interface) runs a "generator", which is just a [Node module](https://nodejs.org/api/modules.html#modules_file_modules) that configure CodeEngine plugins, sources, destinations, etc.
 
