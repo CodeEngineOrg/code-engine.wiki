@@ -1,4 +1,4 @@
-[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+[![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 In addition to [the CLI](https://github.com/CodeEngineOrg/code-engine/wiki/Command-Line-Interface), CodeEngine can also be imported as a Node module and run programmatically.  It exports a `CodeEngine` class, which manages plugins, worker threads, events, builds, and watching functionality.
 
