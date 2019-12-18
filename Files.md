@@ -1,4 +1,4 @@
-[![CodeEngine](https://engine.codes/img/logos/wide-800px.png)](https://engine.codes)
+[![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 When writing a [CodeEngine plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin), you'll be working with file objects. Every plugin receives file objects as input and returns file objects as output.  But what are these file objects?
 
