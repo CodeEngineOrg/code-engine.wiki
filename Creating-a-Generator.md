@@ -205,7 +205,7 @@ export default {
 };
 ```
 
-You can even specify multiple filters using an array. The plugin will only apply to files that match **all** of the filter criteria. Here's a `filter` that will only match HTML files under the `www` directory that are at least 5000 bytes:
+You can even specify multiple filters using an array. The plugin will apply to files that match **any** of the filter criteria. Here's a `filter` that will match HTML files, any file in the `img` directory, or any file that is less than 5000 bytes:
 
 ```javascript
 import myPlugin from "some-plugin";
@@ -214,16 +214,16 @@ export default {
   plugins: [
     myPlugin({
       filter: [
-        "www/**/*",
         /\.html?$/,
-        (file) => file.size > 5000
+        "img/**/*",
+        (file) => file.size < 5000
       ]
     }),
   ]
 };
 ```
 
-Another option is to specify separate `include` and `exclude` criteria. Each of these can be a single filter or an array of filters. For example, here's a plugin that will only apply to HTML files in the `www` directory, _unless_ they are over 5000 bytes:
+Another option is to specify separate `include` and `exclude` criteria. Each of these can be a single filter or an array of filters. For example, here's a plugin that will apply to HTML files or files in in the `img` directory, but _only_ if they are less than 5000 bytes.
 
 ```javascript
 import myPlugin from "some-plugin";
@@ -233,10 +233,10 @@ export default {
     myPlugin({
       filter: {
         include: [
-          "www/**/*",
           /\.html?$/,
+          "img/**/*",
         },
-        exclude: (file) => file.size > 5000
+        exclude: (file) => file.size < 5000
       }
     }),
   ]
