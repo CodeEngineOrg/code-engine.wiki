@@ -2,14 +2,11 @@
 
 CodeEngine is published as an [NPM package](https://www.npmjs.com/package/code-engine), which can be installed using the [NPM CLI](https://docs.npmjs.com/cli/install.html).
 
-### tl;dr
-If you're already familiar with NPM, then run this command to install CodeEngine:
 
-```bash
-npm install -g code-engine
-```
-
-If you're not familiar with NPM, or the above command doesn't work, then read below.
+### Table of Contents
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Permissions](#permissions)
 
 
 Prerequisites
