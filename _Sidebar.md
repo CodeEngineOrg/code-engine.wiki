@@ -1,14 +1,14 @@
 - [Home](https://github.com/CodeEngineOrg/code-engine/wiki)
-- [Command Line Interface](Command-Line-Interface.md)
+- [Command Line Interface](Command-Line-Interface)
 
 
 Customization
-- [Creating a Generator](Creating-a-Generator.md)
-- [Writing a Plugin](Writing-a-Plugin.md)
-- [Advanced Plugins](Advanced-Plugins.md)
+- [Creating a Generator](Creating-a-Generator)
+- [Writing a Plugin](Writing-a-Plugin)
+- [Advanced Plugins](Advanced-Plugins)
 
 
 API Reference
-- [Files](Files.md)
-- [Programmatic API](Programmatic-API.md)
-- [ECMAScript Modules](ECMAScript-Modules.md)
+- [Files](Files)
+- [Programmatic API](Programmatic-API)
+- [ECMAScript Modules](ECMAScript-Modules)

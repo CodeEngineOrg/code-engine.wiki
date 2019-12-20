@@ -4,8 +4,8 @@
 - **Your First Plugin**
   - [Setup](#step-1-setup)
   - [Run It!](#step-2-run-it)
-- [`Plugin` Objects](Plugin-Objects.md)
-- [Plugin Options](Plugin-Options.md)
+- [`Plugin` Objects](Plugin-Objects)
+- [Plugin Options](Plugin-Options)
 
 
 
@@ -17,7 +17,7 @@ Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugi
 
 Step 1: Setup
 ----------------------------
-We need to create a CodeEngine [generator](Creating-a-Generator.md) so we can use the plugin that we're about to create.  So start-off by creating a new folder anywhere on your computer named "my-generator". In that folder, you'll create the following file structure:
+We need to create a CodeEngine [generator](Creating-a-Generator) so we can use the plugin that we're about to create.  So start-off by creating a new folder anywhere on your computer named "my-generator". In that folder, you'll create the following file structure:
 
 ```
 my-generator
@@ -36,7 +36,7 @@ my-generator
 > **NOTE:** We'll be using [TypeScript](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html) for this tutorial, since CodeEngine natively supports TypeScript (no build step needed) and it allows us to use the latest ECMAScript module syntax. Notice that the `index.ts` and `footer.ts` files above have `.ts` extensions rather than `.js` extensions.
 
 **my-generator/index.ts**<br>
-This file is This is your CodeEngine generator. See ["Creating a Generaor"](Creating-a-Generator.md) for details about how generators work.
+This file is This is your CodeEngine generator. See ["Creating a Generaor"](Creating-a-Generator) for details about how generators work.
 
 This generator just tells CodeEngine to use your plugin.
 
@@ -49,7 +49,7 @@ export default {
 ```
 
 **my-generator/plugins/footer.ts**<br>
-This file is your CodeEngine plugin. The simplest CodeEngine plugin is just a function that accepts a [`File` object](Files.md). The function can do whatever it wants to the file before returning it, such as changing its contents or metadata.
+This file is your CodeEngine plugin. The simplest CodeEngine plugin is just a function that accepts a [`File` object](Files). The function can do whatever it wants to the file before returning it, such as changing its contents or metadata.
 
 Our plugin checks if the file is an HTML file, then it inserts a `<footer>` tag just before the closing `</body>` tag. The footer contains a copyright notice with the current year.
 

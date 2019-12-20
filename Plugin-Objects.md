@@ -1,18 +1,18 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 ### Tutorial
-- [Your First Plugin](Writing-a-Plugin.md)
+- [Your First Plugin](Writing-a-Plugin)
 - **`Plugin` Objects**
   - [Refactor the Plugin](#refactor-the-plugin)
   - [Adding a `name`](#adding-a-name)
   - [Using a `filter`](#using-a-filter)
-- [Plugin Options](Plugin-Options.md)
+- [Plugin Options](Plugin-Options)
 
 
 
 `Plugin` Objects
 ----------------------------
-In [the previous step of this tutorial](Writing-a-Plugin.md), you wrote a plugin that was just a JavaScript function. That's all you need for many plugins - especially simple ones.  But another option is to use a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) instead. `Plugin` objects give you a bit more control and allow your plugin to to tap into more parts of the CodeEngine build process.
+In [the previous step of this tutorial](Writing-a-Plugin), you wrote a plugin that was just a JavaScript function. That's all you need for many plugins - especially simple ones.  But another option is to use a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) instead. `Plugin` objects give you a bit more control and allow your plugin to to tap into more parts of the CodeEngine build process.
 
 
 
@@ -94,7 +94,7 @@ Using a `filter`
 --------------------------------
 We currently have an `if` statement in our plugin that checks the file extension to ensure that we only add the `<footer>` to HTML files. This works, but it's inefficient. A better option is to tell CodeEngine that our plugin only cares about HTML files. That way, CodeEngine doesn't waste time sending other types of files - like our JPEG images - to the plugin.
 
-That's exactly what the `filter` property does. It lets us specify a [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)), [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or custom filter function that limits which files CodeEngine sends to our plugin. For more information about filters, [click here](Creating-a-Generator.md#the-filter-option).
+That's exactly what the `filter` property does. It lets us specify a [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)), [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or custom filter function that limits which files CodeEngine sends to our plugin. For more information about filters, [click here](Creating-a-Generator#the-filter-option).
 
 
 **my-generator/plugins/footer.ts**<br>

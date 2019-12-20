@@ -1,14 +1,14 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
 ### Tutorial
-- [Adding and Deleting Files](Adding-and-Deleting-Files.md)
-- [Multi-Threaded Plugins](Multi-Threaded-Plugins.md)
+- [Adding and Deleting Files](Advanced-Plugins)
+- [Multi-Threaded Plugins](Multi-Threaded-Plugins)
 - **Accessing All Files**
   - [Asynchronous Iteration](#asynchronous-iteration)
   - [Asynchronous Generators](#asynchronous-generators)
   - [Writing a Photo Gallery Plugin](#writing-a-photo-gallery-plugin)
-- [Automatic Rebuilds](Automatic-Rebuilds.md)
-- [Other Plugin APIs](Other-Plugin-APIs.md)
+- [Automatic Rebuilds](Automatic-Rebuilds)
+- [Other Plugin APIs](Other-Plugin-APIs)
 
 
 
@@ -36,7 +36,7 @@ The `processFiles()` method is a great fit for an asynchronous generator, since 
 
 Writing a Photo Gallery Plugin
 ----------------------------------------
-We're going to extend our [previous tutorial](Writing-a-Plugin.md#your-first-plugin) by writing a photo gallery plugin.
+We're going to extend our [previous tutorial](Writing-a-Plugin#your-first-plugin) by writing a photo gallery plugin.
 
 Up to now, we've been working with an HTML page that contains a hard-coded photo gallery with three images. This isn't very flexible. Anytime you add or remove an image, you have to remember to update the HTML page. Our photo gallery plugin will solve that by populating the HTML page for us.
 
@@ -114,7 +114,7 @@ function buildPhotoGallery(imagePaths) {
 }
 ```
 
-This plugin's [`filter` property](Creating-a-Generator.md#the-filter-option) is set to process the photo gallery HTML page and all JPEG images. The `processFiles()` method loops thorugh these files, finds the gallery page, and records the paths of all the image files.  It then builds an HTML photo gallery containing all the image paths and inserts it into the page.
+This plugin's [`filter` property](Creating-a-Generator#the-filter-option) is set to process the photo gallery HTML page and all JPEG images. The `processFiles()` method loops thorugh these files, finds the gallery page, and records the paths of all the image files.  It then builds an HTML photo gallery containing all the image paths and inserts it into the page.
 
 A few key things to notice about this plugin:
 

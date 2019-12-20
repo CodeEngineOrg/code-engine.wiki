@@ -1,6 +1,6 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
-In addition to [the CLI](Command-Line-Interface.md), CodeEngine can also be imported as a Node module and run programmatically.  It exports a `CodeEngine` class, which manages plugins, worker threads, events, builds, and watching functionality.
+In addition to [the CLI](Command-Line-Interface), CodeEngine can also be imported as a Node module and run programmatically.  It exports a `CodeEngine` class, which manages plugins, worker threads, events, builds, and watching functionality.
 
 
 ### Table of Contents
@@ -122,7 +122,7 @@ Methods
 -------------------------------
 
 ### `CodeEngine.use(...plugins)`
-Adds one or more [CodeEngine plugins](Writing-a-Plugin.md).
+Adds one or more [CodeEngine plugins](Writing-a-Plugin).
 
 ```javascript
 const { CodeEngine } = require("code-engine");

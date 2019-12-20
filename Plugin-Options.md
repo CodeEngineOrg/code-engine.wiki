@@ -3,8 +3,8 @@
 
 
 ### Tutorial
-- [Your First Plugin](Writing-a-Plugin.md)
-- [`Plugin` Objects](Plugin-Objects.md)
+- [Your First Plugin](Writing-a-Plugin)
+- [`Plugin` Objects](Plugin-Objects)
 - **Plugin Options**
   - [Refactor the Plugin](#refactor-the-plugin)
 
@@ -12,7 +12,7 @@
 
 Plugin Options
 ------------------------------
-In the [previous step of this tutorial](Plugin-Objects.md), you created a plugin that exports a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts). This is fine for plugins that are only ever used by you.  But if you want publish your plugin to NPM and allow other people to use it, then you probably want to allow them to customize its behavior. That means your plugin needs to accept options.
+In the [previous step of this tutorial](Plugin-Objects), you created a plugin that exports a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts). This is fine for plugins that are only ever used by you.  But if you want publish your plugin to NPM and allow other people to use it, then you probably want to allow them to customize its behavior. That means your plugin needs to accept options.
 
 > The **recommended pattern** for CodeEngine plugins that are published as NPM packages is to export a function that accepts options and returns a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts).
 

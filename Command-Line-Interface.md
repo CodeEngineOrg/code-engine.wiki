@@ -40,9 +40,9 @@ sources...
 ```
 
 ### Generators
-The CodeEngine CLI runs a [generator](Creating-a-Generator.md), which is a Node package that exports a [`Generator` object](https://github.com/CodeEngineOrg/code-engine-cli/blob/master/src/generator.ts). The generator tells CodeEngine which plugins to use, which source(s) to read from, and which destination(s) to write to.
+The CodeEngine CLI runs a [generator](Creating-a-Generator), which is a Node package that exports a [`Generator` object](https://github.com/CodeEngineOrg/code-engine-cli/blob/master/src/generator.ts). The generator tells CodeEngine which plugins to use, which source(s) to read from, and which destination(s) to write to.
 
-See ["Creating a Generator"](Creating-a-Generator.md) to learn how to create a generator.
+See ["Creating a Generator"](Creating-a-Generator) to learn how to create a generator.
 
 ### Defaults to Current Directory
 If you don't specify a generator when running the CLI, then it will default to the current directory. That is, it will expect the current directory to have a `package.json`, `index.js`, or `index.ts` file.  It will run that file and expect it to export a [`Generator` object](https://github.com/CodeEngineOrg/code-engine-cli/blob/master/src/generator.ts).

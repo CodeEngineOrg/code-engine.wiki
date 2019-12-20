@@ -1,6 +1,6 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
-The [CodeEngine CLI](Command-Line-Interface.md) runs a "generator", which is just a [Node module](https://nodejs.org/api/modules.html#modules_file_modules) that configure CodeEngine plugins, sources, destinations, etc.
+The [CodeEngine CLI](Command-Line-Interface) runs a "generator", which is just a [Node module](https://nodejs.org/api/modules.html#modules_file_modules) that configure CodeEngine plugins, sources, destinations, etc.
 
 
 
@@ -138,7 +138,7 @@ Try adding other files to your `src` directory, like maybe a `.txt` file or some
 
 Using Plugins
 -----------------------------
-Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](Writing-a-Plugin.md) allows you to customize every part of the build process and transform files however you want.
+Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](Writing-a-Plugin) allows you to customize every part of the build process and transform files however you want.
 
 ### Importing Plugins
 The most common way to use a plugin is to import it from an npm package.  Search for [the `code-engine-plugin` keyword](https://www.npmjs.com/search?q=keywords:code-engine-plugin) on NPM to find CodeEngine plugins that you can use.
@@ -191,7 +191,7 @@ export default {
 };
 ```
 
-You can also use a custom function that accepts a CodeEngine [`File` object](Files.md) and returns `true` if the plugin should apply to that file.  Here's a `filter` that only matches files that are less than 5000 bytes:
+You can also use a custom function that accepts a CodeEngine [`File` object](Files) and returns `true` if the plugin should apply to that file.  Here's a `filter` that only matches files that are less than 5000 bytes:
 
 ```javascript
 import somePlugin from "some-plugin";
@@ -257,7 +257,7 @@ my-generator
 
 For example, let's write a simple plugin that adds a footer to all HTML pages.
 
-> **NOTE:** See ["Writing a Plugin"](Writing-a-Plugin.md) for details about writing plugins.
+> **NOTE:** See ["Writing a Plugin"](Writing-a-Plugin) for details about writing plugins.
 
 **my-generator/plugins/footer.ts**<br>
 This plugin injects a `<footer>` element before the closing `</body>` element in HTML files.
