@@ -92,7 +92,7 @@ Configuring Your Generator
 -----------------------------
 A generator is just a Node module that exports a CodeEngine [`Generator` object](https://github.com/CodeEngineOrg/code-engine-cli/blob/master/src/generator.ts). This is just a plain-old JavaScript object (POJO) that tells CodeEngine which plugins to use, which source(s) to read from, and which destination(s) to write to.
 
-In [the previous tutorial](#your-first-generator), you created a simple generator without any configuration. It just used the default behavior, which copies everything from the `./src` folder to the `./dist` folder.
+In [the previous step of this tutorial](#your-first-generator), you created a simple generator without any configuration. It just used the default behavior, which copies everything from the `./src` folder to the `./dist` folder.
 
 ### Explicit Defaults
 
