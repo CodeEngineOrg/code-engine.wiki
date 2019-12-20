@@ -1,8 +1,14 @@
 - [Home](https://github.com/CodeEngineOrg/code-engine/wiki)
-- [Command Line Interface](https://github.com/CodeEngineOrg/code-engine/wiki/Command-Line-Interface)
-- [Creating a Generator](https://github.com/CodeEngineOrg/code-engine/wiki/Creating-a-Generator)
-- [Writing a Plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin)
-- [Advanced Plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Advanced-Plugins)
-- [Files](https://github.com/CodeEngineOrg/code-engine/wiki/Files)
-- [Programmatic API](https://github.com/CodeEngineOrg/code-engine/wiki/Programmatic-API)
-- [ECMAScript Modules](https://github.com/CodeEngineOrg/code-engine/wiki/ECMAScript-Modules)
+- [Command Line Interface](Command-Line-Interface.md)
+
+
+Customization
+- [Creating a Generator](Creating-a-Generator.md)
+- [Writing a Plugin](Writing-a-Plugin.md)
+- [Advanced Plugins](Advanced-Plugins.md)
+
+
+API Reference
+- [Files](Files.md)
+- [Programmatic API](Programmatic-API.md)
+- [ECMAScript Modules](ECMAScript-Modules.md)

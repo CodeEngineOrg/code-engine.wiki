@@ -1,6 +1,6 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
-When writing a [CodeEngine plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin), you'll be working with file objects. Every plugin receives file objects as input and returns file objects as output.  But what are these file objects?
+When writing a [CodeEngine plugin](Writing-a-Plugin.md), you'll be working with file objects. Every plugin receives file objects as input and returns file objects as output.  But what are these file objects?
 
 Virtual Files
 ---------------------
@@ -12,7 +12,7 @@ That said, _most_ files in CodeEngine typically come from the filesystem, so it'
 
 `File` objects
 ----------------------
-[CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin) receive [`File` objects](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/file.d.ts), which they can then manipulate in any way they want. These objects have the following properties:
+[CodeEngine plugins](Writing-a-Plugin.md) receive [`File` objects](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/file.d.ts), which they can then manipulate in any way they want. These objects have the following properties:
 
 |Property Name |Type        |Description
 |--------------|------------|-----------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ Here are some examples of each of the path properties:
 
 `FileInfo` objects
 ---------------------------
-Most [CodeEngine plugins](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin) just modify the `File` object that they receive as input and return that same object as their output.  However, some plugins need to [create new files](https://github.com/CodeEngineOrg/code-engine/wiki/Advanced-Plugins#adding-and-deleting-files).  To do that, they can simply return a plain-old JavaScript object (POJO) with the following properties:
+Most [CodeEngine plugins](Writing-a-Plugin.md) just modify the `File` object that they receive as input and return that same object as their output.  However, some plugins need to [create new files](Advanced-Plugins.md#adding-and-deleting-files).  To do that, they can simply return a plain-old JavaScript object (POJO) with the following properties:
 
 > **NOTE:** Only the `path` property is required. All other properties are optional.
 

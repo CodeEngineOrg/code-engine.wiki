@@ -1,25 +1,26 @@
 [![CodeEngine](https://engine.codes/img/logos/banner.svg)](https://engine.codes)
 
-CodeEngine's [plugin API](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) allows you to customize every part of the build process. If you've alredy learned the basics of [how to write a plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin), this page will show you some more advanced techniques.
-
-
-
-### Table of Contents
-- [Your First Plugin](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin)
-- [Adding and Deleting Files](#adding-and-deleting-files)
-- [Accessing All Files](#accessing-all-files)
-- [Automatic Rebuilds](#automatic-rebuilds)
-- [Other Plugin APIs](#other-plugin-apis)
+### Tutorial
+- **Adding and Deleting Files**
+  - [Creating a New File](#creating-a-new-file)
+  - [Deleting a File](#deleting-a-file)
+- [Multi-Threaded Plugins](Multi-Threaded-Plugins.md)
+- [Accessing All Files](Accessing-All-Files.md)
+- [Automatic Rebuilds](Automatic-Rebuilds.md)
+- [Other Plugin APIs](Other-Plugin-APIs.md)
 
 
 
 Adding and Deleting Files
 ----------------------------------------
-All of [the previous examples](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin) demonstrated how to modify a file. But how do you remove a file? Or create a new one? Or split one file into multiple files? The answer to all of these is the same: just return what you want.
+In [the previous tutorial](Writing-a-Plugin.md) you learned how to modify a file. But how do you remove a file? Or create a new one? Or split one file into multiple files? The answer to all of these is the same: just return what you want.
 
 CodeEngine plugins are pure functions. That is, they accept input and return output. The output _may_ be the same file that was received as input, but it doesn't have to be. You can return a new file, multiple files, or nothing at all.
 
-### Creating a New File
+
+
+Creating a New File
+----------------------------
 Let's start by demonstrating how to create a new file.  For example, you may create a plugin that minifies CSS files, and you want your plugin to return _both_ the original CSS file and the new minified file.  Here's how that might look:
 
 ```javascript
@@ -51,9 +52,12 @@ export default function minifyCSS() {
 }
 ```
 
-Notice that instead of just returning the original file, we returned an array containing the original file and a new file.  The new file is a [`FileInfo` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files#fileinfo-objects).
+Notice that instead of just returning the original file, we returned an array containing the original file and a new file.  The new file is a [`FileInfo` object](Files.md#fileinfo-objects).
 
-### Deleting a File
+
+
+Deleting a File
+-----------------------------
 Perhaps your plugin needs to delete a file. That is, the file shouldn't be sent to any of the following plugins, and it shouldn't be written to the destination. In that case, simply don't return the file from your plugin.
 
 Here's an example of a plugin that blocks drafts in production mode, but allows them in local development mode:
@@ -70,7 +74,7 @@ export default function drafts(file, context) {
 }
 ```
 
-This plugin checks for a `draft` flag on the [`File.metadata` object](https://github.com/CodeEngineOrg/code-engine/wiki/Files#file-objects) to determine if a file is a draft. It also checks the `dev` flag of the [`Context` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/context.d.ts) to determine whether CodeEngine is running in development mode or production mode.  If the `dev` flag is true, or the `draft` flag is false, then the file is returned, which means it will continue being processed by other plugins and eventually written to the destination. Otherwise, the plugin doesn't return the file, which stops it from being processed or written.
+This plugin checks for a `draft` flag on the [`File.metadata` object](Files.md#file-objects) to determine if a file is a draft. It also checks the `dev` flag of the [`Context` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/context.d.ts) to determine whether CodeEngine is running in development mode or production mode.  If the `dev` flag is true, or the `draft` flag is false, then the file is returned, which means it will continue being processed by other plugins and eventually written to the destination. Otherwise, the plugin doesn't return the file, which stops it from being processed or written.
 
 
 
@@ -89,7 +93,7 @@ The `processFiles()` method receives an [asynchronous iterable](https://develope
 The `processFiles()` method is a great fit for an asynchronous generator, since it needs to process a potentially large list of files that arrive asynchronously. As you'll see in the example below, JavaScript keywords like `await*`, <nobr>`for await...of`</nobr>, and `yield` make it easy to write (and read!) asnchronous generators.
 
 ### Photo Gallery Plugin
-We're going to extend our [previous tutorial](https://github.com/CodeEngineOrg/code-engine/wiki/Writing-a-Plugin#your-first-plugin) by writing a photo gallery plugin.
+We're going to extend our [previous tutorial](Writing-a-Plugin.md#your-first-plugin) by writing a photo gallery plugin.
 
 Up to now, we've been working with an HTML page that contains a hard-coded photo gallery with three images. This isn't very flexible. Anytime you add or remove an image, you have to remember to update the HTML page. Our photo gallery plugin will solve that by populating the HTML page for us.
 
@@ -167,7 +171,7 @@ function buildPhotoGallery(imagePaths) {
 }
 ```
 
-This plugin's [`filter` property](https://github.com/CodeEngineOrg/code-engine/wiki/Creating-a-Generator#the-filter-option) is set to process the photo gallery HTML page and all JPEG images. The `processFiles()` method loops thorugh these files, finds the gallery page, and records the paths of all the image files.  It then builds an HTML photo gallery containing all the image paths and inserts it into the page.
+This plugin's [`filter` property](Creating-a-Generator.md#the-filter-option) is set to process the photo gallery HTML page and all JPEG images. The `processFiles()` method loops thorugh these files, finds the gallery page, and records the paths of all the image files.  It then builds an HTML photo gallery containing all the image paths and inserts it into the page.
 
 A few key things to notice about this plugin:
 
@@ -215,7 +219,7 @@ Here's our newly-generated photo gallery page. The images are now populated auto
 
 Automatic Rebuilds
 ----------------------------------------
-In the [previous step](#accessing-all-files), you created a photo gallery plugin that populates automatically. But you still need to re-run the `code-engine` command every time you add or remove an image. Fortunately, CodeEngine has a "watch" mode that can automatically re-build whenever file changes occur, but we need to enhance our plugin to work with it.
+In the [previous step](Accessing-All-Files.md), you created a photo gallery plugin that populates automatically. But you still need to re-run the `code-engine` command every time you add or remove an image. Fortunately, CodeEngine has a "watch" mode that can automatically re-build whenever file changes occur, but we need to enhance our plugin to work with it.
 
 TODO
 
