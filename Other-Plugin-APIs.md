@@ -9,5 +9,8 @@
 
 
 
-XXXXXXXXXXXXXXXXXXXXXXXX
+Other Plugin APIs
 ----------------------------------
+To-Do
+
+> Sorry, this part of the tutorial hasn't been written yet
