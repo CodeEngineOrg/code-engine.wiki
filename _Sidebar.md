@@ -1,4 +1,5 @@
 - [Home](https://github.com/CodeEngineOrg/code-engine/wiki)
+- [Installation](Installation)
 - [Command Line Interface](Command-Line-Interface)
 
 

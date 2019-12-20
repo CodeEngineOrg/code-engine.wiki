@@ -35,14 +35,3 @@ Code Engine is a highly customizable, plugin-based code generator. It can be use
 
 - 🧩 **Functional**<br>
   CodeEngine plugins are pure functions that can easily be chained together in different ways to accomplish amazing things.
-
-
-
-Installation
--------------------------------
-Install using [npm](https://docs.npmjs.com/about-npm/).  Add the `-g` flag to install globally so you can run CodeEngine from any terminal window.
-
-```bash
-npm install -g code-engine
-```
-
