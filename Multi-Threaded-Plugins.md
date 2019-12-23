@@ -18,7 +18,7 @@ CodeEngine uses [worker threads](https://nodejs.org/api/worker_threads.html#work
 Rather than implementing the `processFile()` method directly in the `Plugin` object, you should instead implement it in a separate file and just reference it, like this:
 
 ```
-processFile: "./my-script"
+processFile: "/path/to/my/script.js"
 ```
 
 By setting `processFile` to a file path rather than a function, CodeEngine will automatically load your script into each of its worker threads instead of the main thread.
@@ -50,6 +50,8 @@ export default function processFile(file) {
 Update your plugin to reference the `process-file.ts` file.
 
 ```javascript
+import { join } from "path";
+
 /**
  * This is a CodeEngine plugin that adds a copyright footer to all HTML pages.
  */
@@ -61,12 +63,14 @@ export default function appendFooter(options = {}) {
 
     filter: options.filter || "*.html",
 
-    processFile: "./process-file"
+    processFile:  join(__dirname, "process-file.ts")
   };
 }
 ```
 
-Now run the `code-engine` command.  You'll see that your plugin still works the same as before. The difference is that it's now running on multiple threads. It may not make any noticable difference in this example, because we only have a single HTML file, and our plugin isn't really doing very much.  But it makes a huge difference in larger projects with hundreds of files and more complicated plugins.
+We've [`path.join()`](https://nodejs.org/api/path.html#path_path_join_paths) and the Node.js [`__dirname` variable](https://nodejs.org/api/modules.html#modules_dirname) to set our plugin's `processFile` property to the full path of the `process-file.ts` file. CodeEngine will automatically import this file into all of its worker threads.
+
+Now run the `code-engine` command.  You'll see that your plugin still works the same as before. The difference is that it's now running on multiple worker threads rather than the main thread.
 
 
 
