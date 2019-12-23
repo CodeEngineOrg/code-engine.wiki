@@ -3,6 +3,7 @@
 ### Tutorial
 - [Adding and Deleting Files](Advanced-Plugins)
 - **Multi-Threaded Plugins**
+  - [When to use Multi-Threading](#when-to-use-multi-threading)
   - [Refactor the Plugin](#refactor-the-plugin)
   - [Passing Options](#passing-options)
 - [Accessing All Files](Accessing-All-Files)
@@ -23,8 +24,36 @@ processFile: "/path/to/my/script.js"
 
 By setting `processFile` to a file path rather than a function, CodeEngine will automatically load your script into each of its worker threads instead of the main thread.
 
-### Refactor the Plugin
-Let's return to the plugin that we wrote in the [previous tutorial](Plugin-Options) and refactor it to support multi-threading.
+
+
+When to use Multi-Threading
+---------------------------------
+Multi-threading can significantly improve build times by processing multiple files concurrently, but that doesn't mean it should be used for every plugin. There is some overhead involved in synchronizing multiple threads and transferring files back and forth between the main thread and worker threads, so you want to be sure that this overhead doesn't outweigh the benefits of concurrent processing.
+
+Simple plugins (like the one in this tutorial) are usually not good candidates for multi-threading. Our "Append Footer" plugin only performs a single `String.replace()` call, which takes only a few milliseconds &mdash; less than the time it wold take to transfer a file from the main thread to a worker thread &mdash; so it wouldn't make sense to use multi-threading for this plugin.
+
+
+### ✔ Use Multi-Threading
+As a general rule, multi-threading is a good fit for any plugin that performs non-trivial [CPU bound](https://en.wikipedia.org/wiki/CPU-bound) processing. Examples include:
+
+  - Compressing or processing images
+  - Compiling or transpiling code
+  - Linting or validating files
+
+
+### ❌ Don't Use Multi-Threading
+Multi-threading is _not_ a good fit for plugins that perform simple processing (less than 50ms) or processing that is primarily [I/O bound](https://en.wikipedia.org/wiki/I/O_bound) or [memory bound](https://en.wikipedia.org/wiki/Memory_bound_function). Examples include:
+
+  - Writing files to the hard drive or network
+  - Loading a large dataset into memory
+  - Fetching data from a URL
+  - Calling APIs
+
+
+
+Refactor the Plugin
+---------------------------------
+Let's return to the plugin that we wrote in the [previous tutorial](Plugin-Options) and refactor it to support multi-threading. As [explained above](#when-to-use-multi-threading), this plugin is actually **not a good fit for multi-threading**, but for the purpose of this tutorial, let's just pretend that it's a more complicated plugin that warrants multi-threading. 😉
 
 **my-generator/plugins/process-file.ts**<br>
 Move the implementation of the `processFile()` method out of the `footer.ts` file and into its own file.
