@@ -105,6 +105,67 @@ Now run the `code-engine` command.  You'll see that your plugin still works the 
 
 Passing Options
 -------------------------------------
-To Do
+Our plugin [accepts options](Plugin-Options) that allow users to customize the year shown in the copyright. But now that we've refactored the plugin, that option no longer works. The reason is that the `appendFooter()` function and its `options` argument exist in the main thread, not in the worker threads where our `processFiles()` function runs. We need a way to pass options from the main thread to the worker threads.
 
-> Sorry, but this part of the tutorial hasn't been written yet
+To pass options (or any data you want) to the worker threads, you need to set the `processFile` property to a [`ModuleDefinition` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/module-definition.d.ts), like this:
+
+```javascript
+processFile: {
+  // The path of the JavaScript file
+  moduleId: "/path/to/my/script.js",
+
+  // Any data you want to pass
+  data: {
+    foo: "bar",
+    answer: 42,
+  }
+}
+```
+
+By setting the `data` property, you're telling CodeEngine to pass that data to the worker threads.
+
+**my-generator/plugins/footer.ts**<br>
+Let's modify our plugin to pass the `year` option to the worker threads.
+
+```javascript
+import { join } from "path";
+
+/**
+ * This is a CodeEngine plugin that adds a copyright footer to all HTML pages.
+ */
+export default function appendFooter(options = {}) {
+  const year = options.year || new Date().getFullYear();
+
+  return {
+    name: "Append Footer",
+
+    filter: options.filter || "*.html",
+
+    processFile: {
+      moduleId: join(__dirname, "process-file.ts"),
+      data: { year }
+    }
+  };
+}
+```
+
+**my-generator/plugins/process-file.ts**<br>
+We also need modify worker thread script to accept the options and use the `year` option in the copyright.
+
+```javascript
+export default ({ year }) =>
+  /**
+   * This is the implementation of the `processFile()` method
+   * the Append Footer plugin.
+   */
+  function processFile(file) {
+    file.text = file.text.replace(
+      "</body>",
+      `<footer>Copyright © ${year}</footer></body>`
+    );
+
+    return file;
+  }
+```
+
+And now if you run the `code-engine` command, you'll see that our plugin correctly uses the `year` option in the copyright footer.
