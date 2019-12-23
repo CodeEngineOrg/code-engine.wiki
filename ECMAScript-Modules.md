@@ -2,7 +2,7 @@
 
 CodeEngine currently uses CommonJS modules (i.e. `require()`) rather than ECMAScript modules (i.e. `import`) because ECMAScript modules are still an [experimental feature](https://nodejs.org/api/esm.html#esm_ecmascript_modules) of Node.js and are not fully implemented or supported yet.
 
-One of CodeEngine's design goals is to fully leverage modern JavaScript features and syntax. So we look forward to adopting ECMAScript modules as soon as they are [fully-implemented in Node](https://github.com/nodejs/modules/blob/master/doc/plan-for-new-modules-implementation) and supported by CodeEngine's major dependencies.
+One of CodeEngine's design goals is to fully leverage modern JavaScript features and syntax. So we look forward to adopting ECMAScript modules as soon as they are [fully-implemented in Node](https://github.com/nodejs/modules/blob/master/doc/plan-for-new-modules-implementation.md) and supported by CodeEngine's major dependencies.
 
 TypeScript
 ------------------------
