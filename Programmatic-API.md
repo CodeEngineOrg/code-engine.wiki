@@ -61,7 +61,6 @@ let engine = new CodeEngine({
 |----------------|--------|-----------------|---------------------------------------------------
 |`cwd`           |string  |`process.cwd()`  |The directory used to resolve all relative paths.
 |`concurrency`   |number  |The number of CPU cores available |The number of worker threads that CodeEngine should use to process files.
-|`watchDelay`    |number  |300 milliseconds |The time (in milliseconds) to wait after a `Plugin.watch()` method indicates a file change before starting a build. This allows multiple files that are changed together to all be re-built together.
 |`dev`           |boolean |false, unless the NODE_ENV environment variable is set to "development" |Indicates whether CodeEngine should run in local development mode. When `true`, many plugins will generate files that are un-minified, un-obfuscated, and may contain references to localhost.
 |`debug`         |boolean |false, unless the DEBUG environment variable is set to a non-empty value |Indicates whether CodeEngine is running in debug mode, which enables additional logging and error stack traces.
 
@@ -169,8 +168,10 @@ console.log(`${summary.output.fileCount} files were created`);
 ```
 
 
-### `CodeEngine.watch()`
+### `CodeEngine.watch([delay])`
 Watches source files for changes and runs incremental re-builds whenever changes are detected.
+
+- `delay` - (optional) The amount of time (in milliseconds) to wait after a file change is detected before starting a build. This allows multiple files that are changed together to all be re-built together. Defaults to 300ms.
 
 ```javascript
 const { CodeEngine } = require("code-engine");
