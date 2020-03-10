@@ -12,7 +12,7 @@
 
 `Plugin` Objects
 ----------------------------
-In [the previous step of this tutorial](Writing-a-Plugin), you wrote a plugin that was just a JavaScript function. That's all you need for many plugins - especially simple ones.  But another option is to use a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) instead. `Plugin` objects give you a bit more control and allow your plugin to to tap into more parts of the CodeEngine build process.
+In [the previous step of this tutorial](Writing-a-Plugin), you wrote a plugin that was just a JavaScript function. That's all you need for many plugins - especially simple ones.  But another option is to use a [`Plugin` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) instead. `Plugin` objects give you a bit more control and allow your plugin to to tap into more parts of the CodeEngine run lifecycle.
 
 
 
@@ -61,7 +61,7 @@ If you run `code-engine` now, you'll see that it works exactly the same as befor
 
 Adding a `name`
 ----------------------------------
-Now that we have a `Plugin` object, we set some additional properties. Let's start by giving our plugin a user-friendly name.
+Now that we have a `Plugin` object, we can set some additional properties. Let's start by giving our plugin a user-friendly name.
 
 **my-generator/plugins/footer.ts**<br>
 The `name` property lets you set a user-friendly name for your plugin. This name will be used in logs and error messages if anything ever goes wrong in your plugin. It makes it easier for people to track-down the cause of problems.

@@ -13,7 +13,7 @@ The [CodeEngine CLI](Command-Line-Interface) runs a "generator", which is just a
 
 Your First Generator
 -----------------------------
-CodeEngine generators are Node modules, which means they configure CodeEngine plugins, sources, destinations, etc. Fortunately, CodeEngine uses sensible defaults for every setting, so you don't actually have to configure anything! Your generator won't really _do_ very much though. It'll just copy all files from the `./src` directory to the `./dist` directory.
+CodeEngine generators are Node modules that configure CodeEngine plugins, sources, destinations, etc. Fortunately, CodeEngine uses sensible defaults for every setting, so you don't actually have to configure anything! Your generator won't really _do_ very much though. It'll just copy all files from the `./src` directory to the `./dist` directory.
 
 ### Step 1) Setup
 Create a new folder anywhere on your computer named "my-first-generator". In that folder, you'll create the following file structure:
@@ -138,7 +138,7 @@ Try adding other files to your `src` directory, like maybe a `.txt` file or some
 
 Using Plugins
 -----------------------------
-Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](Writing-a-Plugin) allows you to customize every part of the build process and transform files however you want.
+Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](Writing-a-Plugin) allows you to customize every part of the run lifecycle and transform files however you want.
 
 ### Importing Plugins
 The most common way to use a plugin is to import it from an npm package.  Search for [the `code-engine-plugin` keyword](https://www.npmjs.com/search?q=keywords:code-engine-plugin) on NPM to find CodeEngine plugins that you can use.
@@ -223,7 +223,7 @@ export default {
 };
 ```
 
-Another option is to specify separate `include` and `exclude` criteria. Each of these can be a single filter or an array of filters. For example, here's a plugin that will apply to HTML files or files in in the `img` directory, but _only_ if they are less than 5000 bytes.
+Another option is to specify separate `include` and `exclude` criteria. Each of these can be a single filter or an array of filters. For example, here's a plugin that will apply to HTML files or files in in the `img` directory, but _not_ if they are less than 5000 bytes.
 
 ```javascript
 import myPlugin from "some-plugin";
@@ -279,19 +279,7 @@ export default function appendFooter(file) {
 ```
 
 **my-generator/index.ts**<br>
-To use the above plugin in your generator, you can import it and add it to the `plugins` array:
-
-```javascript
-import appendFooter from "./plugins/footer";
-
-export default {
-  plugins: [
-    appendFooter,
-  ]
-};
-```
-
-For simple plugins like this one, you can just put the file path in the `plugins` array instead:
+To use the above plugin in your generator, you can just add its file path in the `plugins` array:
 
 ```javascript
 export default {

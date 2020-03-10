@@ -11,7 +11,7 @@
 
 Your First Plugin
 ----------------------------
-Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) allows you to customize every part of the build process and transform files however you want.
+Plugins are what makes CodeEngine so powerful and versatile. CodeEngine's [plugin API](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/plugin.d.ts) allows you to customize every part of the run lifecycle and transform files however you want.
 
 
 

@@ -67,11 +67,11 @@ Here's an example of a plugin that blocks drafts in production mode, but allows 
  * This is a CodeEngine plugin that prevents drafts from being published
  * when in production mode, but allows them in dev mode.
  */
-export default function drafts(file, context) {
-  if (context.dev || !file.metadata.draft) {
+export default function drafts(file, run) {
+  if (run.dev || !file.metadata.draft) {
     return file;
   }
 }
 ```
 
-This plugin checks for a `draft` flag on the [`File.metadata` object](Files#file-objects) to determine if a file is a draft. It also checks the `dev` flag of the [`Context` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/context.d.ts) to determine whether CodeEngine is running in development mode or production mode.  If the `dev` flag is true, or the `draft` flag is false, then the file is returned, which means it will continue being processed by other plugins and eventually written to the destination. Otherwise, the plugin doesn't return the file, which stops it from being processed or written.
+This plugin checks for a `draft` flag on the [`File.metadata` object](Files#file-objects) to determine if a file is a draft. It also checks the `dev` flag of the [`Run` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/run.d.ts) to determine whether CodeEngine is running in development mode or production mode.  If the `dev` flag is true, or the `draft` flag is false, then the file is returned, which means it will continue being processed by other plugins and eventually written to the destination. Otherwise, the plugin doesn't return the file, which stops it from being processed or written.

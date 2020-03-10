@@ -420,7 +420,7 @@ engine.on("log", ({ level, message, error, ...data }) => {
 
 
 ### "start" event
-This event is fired whenever a new run starts — whether it's a full or partial run. It receives a [`Run` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/context.d.ts), which has information about the run.
+This event is fired whenever a new run starts — whether it's a full or partial run. It receives a [`Run` object](https://github.com/CodeEngineOrg/code-engine-types/blob/master/src/run.d.ts), which has information about the run.
 
 ```javascript
 const { CodeEngine } = require("code-engine");

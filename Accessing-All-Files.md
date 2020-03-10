@@ -36,7 +36,7 @@ The `processFiles()` method is a great fit for an asynchronous generator, since 
 
 Writing a Photo Gallery Plugin
 ----------------------------------------
-We're going to extend our [previous tutorial](Writing-a-Plugin#your-first-plugin) by writing a photo gallery plugin.
+We're going to extend our [previous tutorial](Multi-Threaded-Plugins) by writing a photo gallery plugin.
 
 Up to now, we've been working with an HTML page that contains a hard-coded photo gallery with three images. This isn't very flexible. Anytime you add or remove an image, you have to remember to update the HTML page. Our photo gallery plugin will solve that by populating the HTML page for us.
 
@@ -88,14 +88,16 @@ export default function photoGallery() {
         }
       }
 
-      // Now that we've looped through all the files and
-      // found all the images, let's build the photo gallery!
-      galleryPage.text = galleryPage.text.replace(
-        "<ul></ul>",
-        buildPhotoGallery(imagePaths)
-      );
+      if (galleryPage) {
+        // Now that we've looped through all the files and
+        // found all the images, let's build the photo gallery!
+        galleryPage.text = galleryPage.text.replace(
+          "<ul></ul>",
+          buildPhotoGallery(imagePaths)
+        );
 
-      yield galleryPage;
+        yield galleryPage;
+      }
     }
   };
 }
@@ -122,7 +124,7 @@ A few key things to notice about this plugin:
 
 - `for await...of` - This lets us loop through the list of files [asynchronously](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).
 
-- `yield` - It's important to [yield](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield) each file as soon as we're done with it. We yield the image files as soon as we've recorded their path, but we don't yield the HTML file until the end, after we've inserted the photo gallery into the page.
+- `yield` - It's important to [yield](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/yield) each file as soon as we're done with it. We yield the image files as soon as we've recorded their path, but we don't yield the HTML file until the end, after we've inserted the photo gallery into it.
 
 **my-generator/index.ts**<br>
 Update the CodeEngine generator to use our new plugin.
@@ -142,7 +144,7 @@ export default {
 Now run the `code-engine` command, and then check the `dist/index.html` file.
 
 **my-generator/dist/index.html**<br>
-Here's our newly-generated photo gallery page. The images are now populated automatically, so you can add new JPEG files to the `src/img` directory and re-generate to see them added here.
+Here's our newly-generated photo gallery page. The images are now populated automatically, so you can add new JPEG files to the `src/img` directory and re-run CodeEngine to see them added here.
 
 ```html
 <html>
