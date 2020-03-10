@@ -18,9 +18,9 @@ Once installed, you can use the `code-engine` command to run CodeEngine. Start b
 Usage: code-engine [options] [generator] [sources...]
 
 options:
-  --dev                 Build for local development instead of production
+  --dev                 Runs for local development instead of production
 
-  -w, --watch           Watch source files and automatically re-build when changed
+  -w, --watch           Watch source files and automatically re-runs when changed
 
   -d, --debug           Enable verbose debug logging
 
